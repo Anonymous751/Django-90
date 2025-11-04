@@ -1,100 +1,109 @@
-{% extends "base.html" %}
-{% load static %}
+  {% extends "base.html" %}
+  {% load static %}
+  {% load i18n %}
+  {% get_current_language as LANG %}
+  {% block title %}{% trans "Profile" %} / ShopEase{% endblock %}
 
-{% block title %}Profile / ShopEase{% endblock %}
+  {% block content %}
+  <div class="container-fluid mt-4">
+    <div class="row">
+      <!-- Sidebar -->
+      <div class="col-md-3 col-lg-2 mb-4">
+        {% include 'accounts/includes/sidebar.html' with request=request %}
+      </div>
 
-{% block content %}
-<div class="container-fluid mt-4">
-  <div class="row">
-    <!-- Sidebar -->
-    <div class="col-md-3 col-lg-2 mb-4">
-  {% include 'accounts/includes/sidebar.html' with request=request %}
-</div>
-
-    <!-- Main Content -->
-    <div class="col-md-9 col-lg-10">
-      {% if request.user == profile_user or request.user.is_superuser or request.user.is_staff and profile_user.is_staff or request.user.is_staff and profile_user.is_active %}
-        
-        <!-- Header -->
-        <div class="profile-header bg-gradient text-white p-4 rounded-3 shadow-sm mb-4">
-          <div class="d-flex align-items-center justify-content-between flex-wrap">
-            <h2 class="fw-bold mb-0">
-              <i class="bi bi-person-circle me-2"></i>{{ profile_user.username }}’s Profile
-            </h2>
-            <span class="badge bg-light text-dark px-3 py-2">
-              {% if profile_user.is_superuser %}
-                Superuser
-              {% elif profile_user.is_staff %}
-                Staff
-              {% else %}
-                Active User
-              {% endif %}
-            </span>
-          </div>
-        </div>
-
-        <!-- Profile Card -->
-        <div class="card shadow-sm border-0 p-4 mb-4">
-          <div class="row align-items-center">
-            <!-- Profile Image -->
-            <div class="col-md-4 text-center mb-3 mb-md-0">
-              {% if profile_user.profile_image %}
-                <img src="{{ profile_user.profile_image.url }}" alt="Profile" class="rounded-circle shadow-sm" width="150" height="150">
-              {% else %}
-                <img src="{% static 'img/default-profile.png' %}" alt="Profile" class="rounded-circle shadow-sm" width="150" height="150">
-              {% endif %}
-            </div>
-
-            <!-- Profile Info -->
-            <div class="col-md-8">
-              <h4 class="fw-bold">{{ profile_user.username }}</h4>
-              <p class="text-muted mb-1">
-                <i class="bi bi-envelope me-2"></i>{{ profile_user.email }}
-              </p>
-              <p class="text-muted">
-                <i class="bi bi-calendar3 me-2"></i>Joined: {{ profile_user.date_joined|date:"F d, Y" }}
-              </p>
-
-              {% if profile_user.is_private %}
-                <span class="badge bg-secondary px-3 py-2">
-                  <i class="bi bi-lock me-1"></i>Private Account
-                </span>
-              {% else %}
-                <span class="badge bg-success px-3 py-2">
-                  <i class="bi bi-unlock me-1"></i>Public Account
-                </span>
-              {% endif %}
+      <!-- Main Content -->
+      <div class="col-md-9 col-lg-10">
+        {% if request.user == profile_user or request.user.is_superuser or request.user.is_staff and profile_user.is_staff or request.user.is_staff and profile_user.is_active %}
+          
+          <!-- Header -->
+          <div class="profile-header bg-gradient text-white p-4 rounded-3 shadow-sm mb-4">
+            <div class="d-flex align-items-center justify-content-between flex-wrap">
+              <h2 class="fw-bold mb-0">
+                <i class="bi bi-person-circle me-2"></i>{{ profile_user.username }}’s {% trans "Profile" %}
+              </h2>
+              <span class="badge bg-light text-dark px-3 py-2">
+                {% if profile_user.is_superuser %}
+                  {% trans "Superuser" %}
+                {% elif profile_user.is_staff %}
+                  {% trans "Staff" %}
+                {% else %}
+                  {% trans "Active User" %}
+                {% endif %}
+              </span>
             </div>
           </div>
-        </div>
 
-        <!-- View Other Profiles -->
-        <div class="card shadow-sm border-0 p-4">
-          <h5 class="fw-bold mb-3"><i class="bi bi-people me-2"></i>View Other User Profiles</h5>
-          <form method="get" id="userSelectForm">
-            <div class="input-group">
-              <select id="userSelect" class="form-select">
-  <option value="">-- Select User --</option>
+          <!-- Profile Card -->
+          <div class="card shadow-sm border-0 p-4 mb-4">
+            <div class="row align-items-center">
+              <!-- Profile Image -->
+              <div class="col-md-4 text-center mb-3 mb-md-0">
+                {% if profile_user.profile_image %}
+                  <img src="{{ profile_user.profile_image.url }}" alt="{% trans 'Profile' %}" class="rounded-circle shadow-sm" width="150" height="150">
+                {% else %}
+                  <img src="{% static 'img/default-profile.png' %}" alt="{% trans 'Profile' %}" class="rounded-circle shadow-sm" width="150" height="150">
+                {% endif %}
+              </div>
+
+              <!-- Profile Info -->
+              <div class="col-md-8">
+                <h4 class="fw-bold">{{ profile_user.username }}</h4>
+                <p class="text-muted mb-1">
+                  <i class="bi bi-envelope me-2"></i>{{ profile_user.email }}
+                </p>
+                <p class="text-muted">
+                  <i class="bi bi-calendar3 me-2"></i>{% trans "Joined" %}: {{ profile_user.date_joined|date:"F d, Y" }}
+                </p>
+
+                {% if profile_user.is_private %}
+                  <span class="badge bg-secondary px-3 py-2">
+                    <i class="bi bi-lock me-1"></i>{% trans "Private Account" %}
+                  </span>
+                {% else %}
+                  <span class="badge bg-success px-3 py-2">
+                    <i class="bi bi-unlock me-1"></i>{% trans "Public Account" %}
+                  </span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <!-- View Other Profiles -->
+          <div class="card shadow-sm border-0 p-4">
+            <h5 class="fw-bold mb-3"><i class="bi bi-people me-2"></i>{% trans "View Other User Profiles" %}</h5>
+            <form method="get" id="userSelectForm">
+              <div class="input-group">
+               
+
+<select id="userSelect" class="form-select">
+  <option value="">{% trans "-- Select User --" %}</option>
   {% for u in all_users %}
-    {% if u.username %}
-      <option value="{% url 'accounts:profile' username=u.username %}">{{ u.username }}</option>
-    {% endif %}
+    <option value="{% url 'accounts:profile' username=u.username %}">
+      {{ u.display_name|default:u.username }}
+    </option>
   {% endfor %}
 </select>
-              <button type="button" class="btn btn-primary" onclick="redirectToProfile()">
-                <i class="bi bi-eye"></i> View
-              </button>
-            </div>
-          </form>
-        </div>
+                <button type="button" class="btn btn-primary" onclick="redirectToProfile()">
+                  <i class="bi bi-eye"></i> {% trans "View" %}
+                </button>
+              </div>
+            </form>
+          </div>
 
-      {% else %}
-        <!-- Restricted Access -->
-        <div class="alert alert-danger text-center mt-4 p-4 shadow-sm rounded-3 fade show" role="alert" id="accessDeniedMsg">
-          <i class="bi bi-shield-lock fs-4 me-2"></i>
-          <strong>Access Denied:</strong> You do not have permission to view this profile.
-        </div>
+        {% else %}
+          <!-- Restricted Access -->
+          <div class="alert alert-danger text-center mt-4 p-4 shadow-sm rounded-3 fade show" role="alert" id="accessDeniedMsg">
+            <i class="bi bi-shield-lock fs-4 me-2"></i>
+            <strong>{% trans "Access Denied:" %}</strong> {% trans "You do not have permission to view this profile." %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endblock %}
 
+{% block extra_js %}
         <script>
           // Fade-out effect for the message
           setTimeout(() => {
@@ -105,7 +114,7 @@
             }
           }, 4000);
         </script>
-      {% endif %}
+     
     </div>
   </div>
 </div>

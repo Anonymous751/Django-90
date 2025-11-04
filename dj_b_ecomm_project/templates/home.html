@@ -145,6 +145,7 @@
 {% endblock %}
 
 {% block content %}
+{% include "components/magnifier.html" %}
 <!-- ==== HERO SECTION ==== -->
 <section class="hero mb-5">
   <video autoplay muted loop playsinline>
@@ -223,6 +224,8 @@
 </section>
 
 {% include "components/cart_modal.html" %}
+
+
 {% endblock %}
 
 {% block extra_js %}
